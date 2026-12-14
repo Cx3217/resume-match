@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# IDE / editors
+.idea/
+.vscode/
+*.swp
+*~
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+
+# Runtime data generated at startup
+backend/data/resume_match.db
+backend/data/uploads/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

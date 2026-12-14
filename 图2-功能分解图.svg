@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780">
+  <defs>
+    <marker id="arrow2" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#94A3B8"/>
+    </marker>
+    <style>
+      .root { font-family: "Microsoft YaHei","PingFang SC",sans-serif; font-weight: 700; font-size: 20px; fill: #FFFFFF; }
+      .group-title { font-family: "Microsoft YaHei","PingFang SC",sans-serif; font-weight: 700; font-size: 15px; }
+      .card-t { font-family: "Microsoft YaHei","PingFang SC",sans-serif; font-weight: 600; font-size: 13.5px; fill: #1E293B; }
+      .card-s { font-family: "Microsoft YaHei","PingFang SC",sans-serif; font-size: 11px; fill: #64748B; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="780" fill="#FFFFFF"/>
+
+  <!-- 顶层：系统 -->
+  <rect x="400" y="30" width="400" height="56" rx="12" fill="#4F6EF7"/>
+  <text x="600" y="64" text-anchor="middle" class="root">AI 招聘简历解析与岗位匹配助手</text>
+
+  <!-- 主干箭头 -->
+  <line x1="600" y1="86" x2="600" y2="118" stroke="#94A3B8" stroke-width="2"/>
+  <line x1="200" y1="118" x2="1000" y2="118" stroke="#94A3B8" stroke-width="2"/>
+  <line x1="200" y1="118" x2="200" y2="140" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow2)"/>
+  <line x1="600" y1="118" x2="600" y2="140" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow2)"/>
+  <line x1="1000" y1="118" x2="1000" y2="140" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow2)"/>
+
+  <!-- ===== 核心 NLP 层 ===== -->
+  <g>
+    <rect x="40" y="140" width="320" height="600" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.5"/>
+    <text x="200" y="172" text-anchor="middle" class="group-title" fill="#9A3412">核心 NLP 能力层（5）</text>
+
+    <rect x="62" y="190" width="276" height="78" rx="9" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="200" y="216" text-anchor="middle" class="card-t">① 简历实体抽取</text>
+    <text x="200" y="236" text-anchor="middle" class="card-s">规则 + 词典 + 最长匹配</text>
+    <text x="200" y="253" text-anchor="middle" class="card-s">姓名/学历/职位/年限/公司</text>
+
+    <rect x="62" y="282" width="276" height="78" rx="9" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="200" y="308" text-anchor="middle" class="card-t">② 技能关键词提取</text>
+    <text x="200" y="328" text-anchor="middle" class="card-s">TF-IDF + TextRank + 词典加权</text>
+    <text x="200" y="345" text-anchor="middle" class="card-s">停用词过滤</text>
+
+    <rect x="62" y="374" width="276" height="78" rx="9" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="200" y="400" text-anchor="middle" class="card-t">③ 简历—岗位语义匹配</text>
+    <text x="200" y="420" text-anchor="middle" class="card-s">向量 + 余弦 + 技能分类对齐</text>
+    <text x="200" y="437" text-anchor="middle" class="card-s">三层打分（语义60% + 技能40%）</text>
+
+    <rect x="62" y="466" width="276" height="78" rx="9" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="200" y="492" text-anchor="middle" class="card-t">④ 简历优化建议生成</text>
+    <text x="200" y="512" text-anchor="middle" class="card-s">文本生成（模板 / LLM）</text>
+    <text x="200" y="529" text-anchor="middle" class="card-s">复用匹配结果 · 必选文本生成</text>
+
+    <rect x="62" y="558" width="276" height="78" rx="9" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="200" y="584" text-anchor="middle" class="card-t">⑤ 简历方向分类</text>
+    <text x="200" y="604" text-anchor="middle" class="card-s">jieba + TF-IDF + 逻辑回归</text>
+    <text x="200" y="621" text-anchor="middle" class="card-s">sklearn 真实训练 · 12 类方向</text>
+
+    <rect x="62" y="650" width="276" height="72" rx="9" fill="#FFFBEB" stroke="#FDE68A"/>
+    <text x="200" y="676" text-anchor="middle" class="card-t">基础能力</text>
+    <text x="200" y="696" text-anchor="middle" class="card-s">向量库封装 · 文件解析 · 技能分类</text>
+  </g>
+
+  <!-- ===== 智能服务层 ===== -->
+  <g>
+    <rect x="390" y="140" width="420" height="600" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+    <text x="600" y="172" text-anchor="middle" class="group-title" fill="#065F46">智能服务层（6）· 复用核心 NLP</text>
+
+    <rect x="412" y="190" width="376" height="78" rx="9" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="600" y="216" text-anchor="middle" class="card-t">一键全流程</text>
+    <text x="600" y="236" text-anchor="middle" class="card-s">聚合接口一次串联四个核心功能</text>
+    <text x="600" y="253" text-anchor="middle" class="card-s">流水线分步展示</text>
+
+    <rect x="412" y="282" width="376" height="78" rx="9" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="600" y="308" text-anchor="middle" class="card-t">岗位智能推荐 / 人才搜索</text>
+    <text x="600" y="328" text-anchor="middle" class="card-s">简历→岗位 / 岗位→简历 双向匹配</text>
+    <text x="600" y="345" text-anchor="middle" class="card-s">两阶段检索（向量召回 + 精排）</text>
+
+    <rect x="412" y="374" width="376" height="78" rx="9" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="600" y="400" text-anchor="middle" class="card-t">简历诊断报告</text>
+    <text x="600" y="420" text-anchor="middle" class="card-s">聚合实体+关键词+分类+完整度</text>
+    <text x="600" y="437" text-anchor="middle" class="card-s">+ 匹配分析 + 优化建议</text>
+
+    <rect x="412" y="466" width="376" height="78" rx="9" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="600" y="492" text-anchor="middle" class="card-t">求职助手（RAG 问答）</text>
+    <text x="600" y="512" text-anchor="middle" class="card-s">意图识别 + 向量召回 + 生成</text>
+    <text x="600" y="529" text-anchor="middle" class="card-s">检索增强 · 附检索依据</text>
+
+    <rect x="412" y="558" width="376" height="78" rx="9" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="600" y="584" text-anchor="middle" class="card-t">面试题生成</text>
+    <text x="600" y="604" text-anchor="middle" class="card-s">JD 技能提取 + 分类题库</text>
+    <text x="600" y="621" text-anchor="middle" class="card-s">技术 / 项目 / 行为题</text>
+
+    <rect x="412" y="650" width="376" height="72" rx="9" fill="#F0FDF4" stroke="#86EFAC"/>
+    <text x="600" y="676" text-anchor="middle" class="card-t">数据流</text>
+    <text x="600" y="696" text-anchor="middle" class="card-s">智能服务 → 调用核心 NLP → 返回结构化结果</text>
+  </g>
+
+  <!-- ===== 产品功能层 ===== -->
+  <g>
+    <rect x="840" y="140" width="320" height="600" rx="14" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1.5"/>
+    <text x="1000" y="172" text-anchor="middle" class="group-title" fill="#3730A3">产品功能层（6）</text>
+
+    <rect x="862" y="190" width="276" height="78" rx="9" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="1000" y="216" text-anchor="middle" class="card-t">职位广场</text>
+    <text x="1000" y="236" text-anchor="middle" class="card-s">搜索 + 多条件筛选 + 卡片流</text>
+    <text x="1000" y="253" text-anchor="middle" class="card-s">按简历匹配度排序</text>
+
+    <rect x="862" y="282" width="276" height="78" rx="9" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="1000" y="308" text-anchor="middle" class="card-t">简历库 / 岗位库</text>
+    <text x="1000" y="328" text-anchor="middle" class="card-s">文本创建 + 文件上传解析</text>
+    <text x="1000" y="345" text-anchor="middle" class="card-s">列表 / 删除</text>
+
+    <rect x="862" y="374" width="276" height="78" rx="9" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="1000" y="400" text-anchor="middle" class="card-t">匹配历史</text>
+    <text x="1000" y="420" text-anchor="middle" class="card-s">推荐自动存档</text>
+    <text x="1000" y="437" text-anchor="middle" class="card-s">回看历史结果</text>
+
+    <rect x="862" y="466" width="276" height="78" rx="9" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="1000" y="492" text-anchor="middle" class="card-t">职位收藏</text>
+    <text x="1000" y="512" text-anchor="middle" class="card-s">收藏 / 取消 / 只看收藏</text>
+    <text x="1000" y="529" text-anchor="middle" class="card-s">持久化到数据库</text>
+
+    <rect x="862" y="558" width="276" height="78" rx="9" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="1000" y="584" text-anchor="middle" class="card-t">数据看板</text>
+    <text x="1000" y="604" text-anchor="middle" class="card-s">岗位/简历/匹配/收藏统计</text>
+    <text x="1000" y="621" text-anchor="middle" class="card-s">城市/行业/薪资/经验分布</text>
+
+    <rect x="862" y="650" width="276" height="72" rx="9" fill="#F5F7FF" stroke="#C7D2FE"/>
+    <text x="1000" y="676" text-anchor="middle" class="card-t">数据存储</text>
+    <text x="1000" y="696" text-anchor="middle" class="card-s">SQLite（5 表）+ Chroma（向量）</text>
+  </g>
+</svg>

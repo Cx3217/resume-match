@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 招聘简历解析与岗位匹配助手</title>
+    <link rel="stylesheet" href="style.css?v=planet3">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-glow glow-a"></div>
+        <div class="topbar-glow glow-b"></div>
+        <div class="topbar-grid"></div>
+        <div class="topbar-inner">
+            <div class="brand">
+                <div class="brand-mark"><span>AI</span></div>
+                <div class="brand-copy">
+                    <h1>AI 招聘简历解析与岗位匹配助手</h1>
+                    <p class="subtitle">自然语言处理 · 期末项目</p>
+                </div>
+            </div>
+            <div class="topbar-meta">
+                <span class="status-pill"><span class="status-dot"></span>系统运行中</span>
+                <span class="topbar-tag">NLP · 2026</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 全局数据概览 -->
+    <section class="overview" aria-label="数据概览">
+        <div class="overview-head">
+            <div class="overview-title">平台概览</div>
+            <div class="overview-sub">实时统计 · 来自本地数据库</div>
+        </div>
+        <div class="overview-cards">
+            <div class="ov-card"><span class="ov-ico">💼</span><span class="ov-num" id="ov-jobs">-</span><span class="ov-label">在招岗位</span></div>
+            <div class="ov-card"><span class="ov-ico">📄</span><span class="ov-num" id="ov-resumes">-</span><span class="ov-label">简历档案</span></div>
+            <div class="ov-card"><span class="ov-ico">🔗</span><span class="ov-num" id="ov-matches">-</span><span class="ov-label">匹配记录</span></div>
+            <div class="ov-card"><span class="ov-ico">⭐</span><span class="ov-num" id="ov-favs">-</span><span class="ov-label">收藏职位</span></div>
+            <div class="ov-card"><span class="ov-ico">💰</span><span class="ov-num" id="ov-salary">-</span><span class="ov-label">平均薪资(K)</span></div>
+        </div>
+    </section>
+
+    <main class="container">
+        <!-- 左侧：功能导航 -->
+        <nav class="tabs">
+            <div class="tab-group-label">🏠 概览</div>
+            <button class="tab active" data-tab="home"><span class="tab-ico">🏠</span>工作台</button>
+
+            <div class="tab-group-label">✨ 智能服务</div>
+            <button class="tab" data-tab="pipeline"><span class="tab-ico">🚀</span>一键全流程</button>
+            <button class="tab" data-tab="recommend"><span class="tab-ico">🎯</span>岗位智能推荐</button>
+            <button class="tab" data-tab="talent"><span class="tab-ico">👥</span>人才搜索</button>
+            <button class="tab" data-tab="report"><span class="tab-ico">📋</span>简历诊断报告</button>
+            <button class="tab" data-tab="chat"><span class="tab-ico">💬</span>求职助手</button>
+            <button class="tab" data-tab="interview"><span class="tab-ico">📝</span>面试题生成</button>
+
+            <div class="tab-group-label">🏢 产品功能</div>
+            <button class="tab" data-tab="dashboard"><span class="tab-ico">📊</span>数据看板</button>
+            <button class="tab" data-tab="market"><span class="tab-ico">🏢</span>职位广场</button>
+            <button class="tab" data-tab="resumes"><span class="tab-ico">📁</span>简历库</button>
+            <button class="tab" data-tab="jobs"><span class="tab-ico">💼</span>岗位库</button>
+            <button class="tab" data-tab="history"><span class="tab-ico">🕐</span>匹配历史</button>
+
+            <div class="tab-group-label">🧠 核心 NLP</div>
+            <button class="tab" data-tab="ner"><span class="tab-ico">①</span>简历实体抽取</button>
+            <button class="tab" data-tab="keyword"><span class="tab-ico">②</span>技能关键词提取</button>
+            <button class="tab" data-tab="match"><span class="tab-ico">③</span>简历-岗位匹配</button>
+            <button class="tab" data-tab="advice"><span class="tab-ico">④</span>优化建议生成</button>
+            <button class="tab" data-tab="classify"><span class="tab-ico">⑤</span>简历方向分类</button>
+        </nav>
+
+        <!-- 右侧：功能面板 -->
+        <section class="panel">
+
+            <!-- 工作台首页 -->
+            <div class="panel-item active" id="panel-home">
+                <section class="hero">
+                    <div class="hero-copy">
+                        <div class="hero-eyebrow"><span class="hero-eyebrow-dot"></span>NLP 驱动的智能招聘平台</div>
+                        <h2 class="hero-title">让每一份简历<br>遇见<span class="hero-hl">对的位置</span></h2>
+                        <p class="hero-desc">从简历解析到岗位匹配，用自然语言处理技术打通招聘全流程。提取关键信息、洞察技能画像、计算语义匹配，给出可落地的优化建议。</p>
+                        <div class="hero-actions">
+                            <button class="btn hero-cta" onclick="goTab('pipeline')">🚀 立即体验全流程</button>
+                            <button class="btn btn-ghost hero-cta-ghost" onclick="goTab('market')">🏢 浏览职位广场</button>
+                        </div>
+                        <div class="hero-trust">
+                            <div class="hero-trust-item"><span class="ht-num" id="ht-jobs">-</span><span class="ht-label">精选岗位</span></div>
+                            <div class="hero-trust-sep"></div>
+                            <div class="hero-trust-item"><span class="ht-num" id="ht-resumes">-</span><span class="ht-label">简历样本</span></div>
+                            <div class="hero-trust-sep"></div>
+                            <div class="hero-trust-item"><span class="ht-num" id="ht-matches">-</span><span class="ht-label">成功匹配</span></div>
+                        </div>
+                    </div>
+                    <div class="hero-art" aria-hidden="true">
+                        <div class="starfield">
+                            <i class="star s1"></i><i class="star s2"></i><i class="star s3"></i>
+                            <i class="star s4"></i><i class="star s5"></i><i class="star s6"></i>
+                            <i class="star s7"></i><i class="star s8"></i>
+                        </div>
+                        <!-- 外层公转轨道：卫星挂在轨道上，随轨道整体旋转 -->
+                        <div class="planet-orbit po-outer">
+                            <div class="satellite sat-ner"><div class="satellite-inner"><span>🧠</span><em>NER</em></div></div>
+                            <div class="satellite sat-match"><div class="satellite-inner"><span>🎯</span><em>匹配</em></div></div>
+                        </div>
+                        <div class="planet-orbit po-inner">
+                            <div class="satellite sat-kw"><div class="satellite-inner"><span>🔑</span><em>关键词</em></div></div>
+                            <div class="satellite sat-cls"><div class="satellite-inner"><span>🧭</span><em>分类</em></div></div>
+                        </div>
+                        <!-- 倾斜的土星环（椭圆，用 scaleY 压扁 + rotate 倾斜） -->
+                        <div class="planet-rings">
+                            <div class="prRing pr-ring-1"></div>
+                            <div class="prRing pr-ring-2"></div>
+                            <div class="prRing pr-ring-3"></div>
+                        </div>
+                        <!-- 中心星球：径向渐变模拟球体受光 -->
+                        <div class="planet-core">
+                            <div class="planet-glow"></div>
+                            <div class="planet-sphere"><span>AI</span></div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="home-section">
+                    <div class="home-section-head">
+                        <div><h3>快捷入口</h3><p>常用功能一步直达</p></div>
+                    </div>
+                    <div class="quick-grid">
+                        <button class="quick-card qc-1" onclick="goTab('pipeline')">
+                            <span class="qc-ico">🚀</span><span class="qc-title">一键全流程</span>
+                            <span class="qc-desc">四步完成解析到建议</span><span class="qc-arrow">→</span>
+                        </button>
+                        <button class="quick-card qc-2" onclick="goTab('recommend')">
+                            <span class="qc-ico">🎯</span><span class="qc-title">岗位推荐</span>
+                            <span class="qc-desc">按匹配度智能排序</span><span class="qc-arrow">→</span>
+                        </button>
+                        <button class="quick-card qc-3" onclick="goTab('report')">
+                            <span class="qc-ico">📋</span><span class="qc-title">简历诊断</span>
+                            <span class="qc-desc">多维分析生成报告</span><span class="qc-arrow">→</span>
+                        </button>
+                        <button class="quick-card qc-4" onclick="goTab('chat')">
+                            <span class="qc-ico">💬</span><span class="qc-title">求职助手</span>
+                            <span class="qc-desc">RAG 检索增强问答</span><span class="qc-arrow">→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="home-two-col">
+                    <div class="home-section">
+                        <div class="home-section-head">
+                            <div><h3>核心能力</h3><p>五大 NLP 技术模块</p></div>
+                            <button class="home-more" onclick="goTab('ner')">查看全部 →</button>
+                        </div>
+                        <div class="cap-list">
+                            <button class="cap-row" onclick="goTab('ner')"><span class="cap-n">01</span><span class="cap-ico">🧾</span><span class="cap-main"><b>简历实体抽取</b><small>姓名 / 学历 / 职位 / 年限结构化</small></span><span class="cap-tag">NER</span></button>
+                            <button class="cap-row" onclick="goTab('keyword')"><span class="cap-n">02</span><span class="cap-ico">🔑</span><span class="cap-main"><b>技能关键词提取</b><small>TF-IDF + TextRank 挖掘核心技能</small></span><span class="cap-tag">关键词</span></button>
+                            <button class="cap-row" onclick="goTab('match')"><span class="cap-n">03</span><span class="cap-ico">🎯</span><span class="cap-main"><b>语义匹配打分</b><small>向量语义 + 技能对齐综合评分</small></span><span class="cap-tag">Embedding</span></button>
+                            <button class="cap-row" onclick="goTab('advice')"><span class="cap-n">04</span><span class="cap-ico">💡</span><span class="cap-main"><b>优化建议生成</b><small>针对岗位给出可落地建议</small></span><span class="cap-tag">建议</span></button>
+                            <button class="cap-row" onclick="goTab('classify')"><span class="cap-n">05</span><span class="cap-ico">🧭</span><span class="cap-main"><b>简历方向分类</b><small>逻辑回归识别岗位方向</small></span><span class="cap-tag">ML</span></button>
+                        </div>
+                    </div>
+
+                    <div class="home-section">
+                        <div class="home-section-head">
+                            <div><h3>最近匹配</h3><p>实时匹配动态</p></div>
+                            <button class="home-more" onclick="goTab('history')">历史记录 →</button>
+                        </div>
+                        <div class="activity-list" id="home-activity">
+                            <div class="activity-empty">加载中…</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 一键全流程 -->
+            <div class="panel-item" id="panel-pipeline">
+                <h2>🚀 一键全流程</h2>
+                <p class="desc">输入简历和岗位描述，一次执行「实体抽取 → 关键词提取 → 语义匹配 → 优化建议」全流程。</p>
+                <div class="flow-steps">
+                    <div class="flow-step"><span class="fs-num">1</span><span class="fs-ico">🧾</span><span class="fs-name">实体抽取</span><span class="fs-tech">NER</span></div>
+                    <div class="flow-arrow">›</div>
+                    <div class="flow-step"><span class="fs-num">2</span><span class="fs-ico">🔑</span><span class="fs-name">关键词提取</span><span class="fs-tech">TF-IDF</span></div>
+                    <div class="flow-arrow">›</div>
+                    <div class="flow-step"><span class="fs-num">3</span><span class="fs-ico">🎯</span><span class="fs-name">语义匹配</span><span class="fs-tech">Embedding</span></div>
+                    <div class="flow-arrow">›</div>
+                    <div class="flow-step"><span class="fs-num">4</span><span class="fs-ico">💡</span><span class="fs-name">优化建议</span><span class="fs-tech">LLM</span></div>
+                </div>
+                <label>简历文本：</label>
+                <div class="resume-pick">
+                    <select id="pipe-resume-select" onchange="pickResume('pipe-resume-select','pipe-resume')">
+                        <option value="">📂 从简历库选择（或直接粘贴）...</option>
+                    </select>
+                </div>
+                <textarea id="pipe-resume" placeholder="请粘贴简历..."></textarea>
+                <label>岗位描述：</label>
+                <div class="resume-pick">
+                    <select id="pipe-job-select" onchange="pickJob('pipe-job-select','pipe-job')">
+                        <option value="">📂 从岗位库选择（或直接粘贴）...</option>
+                    </select>
+                </div>
+                <textarea id="pipe-job" placeholder="请粘贴岗位 JD..."></textarea>
+                <button class="btn" id="pipe-btn" onclick="runPipeline()">🚀 一键执行全流程</button>
+                <div class="pipeline" id="pipeline-result"></div>
+            </div>
+
+            <!-- 数据看板 -->
+            <div class="panel-item" id="panel-dashboard">
+                <h2>📊 数据看板</h2>
+                <p class="desc">平台运营数据概览，实时统计岗位、简历、匹配与收藏情况。</p>
+                <div class="stat-cards">
+                    <div class="stat-card"><div class="stat-num" id="stat-jobs">-</div><div class="stat-label">岗位总数</div></div>
+                    <div class="stat-card"><div class="stat-num" id="stat-resumes">-</div><div class="stat-label">简历总数</div></div>
+                    <div class="stat-card"><div class="stat-num" id="stat-matches">-</div><div class="stat-label">匹配次数</div></div>
+                    <div class="stat-card"><div class="stat-num" id="stat-favs">-</div><div class="stat-label">收藏职位</div></div>
+                    <div class="stat-card"><div class="stat-num" id="stat-avg">-</div><div class="stat-label">平均薪资(K)</div></div>
+                </div>
+                <div class="chart-grid">
+                    <div class="chart-card">
+                        <div class="chart-title">城市分布</div>
+                        <div id="chart-city" class="chart-body"></div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-title">行业分布</div>
+                        <div id="chart-industry" class="chart-body"></div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-title">薪资分布</div>
+                        <div id="chart-salary" class="chart-body"></div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-title">经验分布</div>
+                        <div id="chart-exp" class="chart-body"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 职位广场 -->
+            <div class="panel-item" id="panel-market">
+                <h2>🏢 职位广场</h2>
+                <div class="market-search">
+                    <input type="text" id="mk-keyword" placeholder="搜索职位、公司或技能关键词..." onkeydown="if(event.key==='Enter')searchJobs()">
+                    <button class="btn" onclick="searchJobs()">🔍 搜索</button>
+                </div>
+                <div class="market-filter">
+                    <select id="mk-city"><option value="">全部城市</option><option>北京</option><option>上海</option><option>深圳</option><option>广州</option><option>杭州</option></select>
+                    <select id="mk-experience"><option value="">经验不限</option><option>应届</option><option>1-3年</option><option>3-5年</option><option>5-10年</option></select>
+                    <select id="mk-education"><option value="">学历不限</option><option>大专</option><option>本科</option><option>硕士</option><option>博士</option></select>
+                    <select id="mk-industry"><option value="">行业不限</option><option>互联网</option><option>人工智能</option><option>金融</option><option>云计算</option><option>信息安全</option><option>移动互联网</option><option>游戏</option><option>电子商务</option><option>文化传媒</option></select>
+                    <input type="number" id="mk-salary-min" placeholder="最低K">
+                    <span class="filter-sep">-</span>
+                    <input type="number" id="mk-salary-max" placeholder="最高K">
+                    <select id="mk-sort"><option value="default">最新发布</option><option value="salary">薪资最高</option></select>
+                    <button class="btn btn-ghost btn-sm" id="fav-filter-btn" onclick="toggleOnlyFav()">⭐ 只看收藏</button>
+                    <button class="btn btn-ghost btn-sm" onclick="resetFilter()">重置</button>
+                </div>
+                <div class="market-rank">
+                    <div class="rank-toggle" onclick="toggleRankPanel()">✨ 按简历匹配度排序（AI 推荐）</div>
+                    <div class="rank-panel" id="rank-panel" style="display:none">
+                        <select id="rank-resume-select" onchange="pickResumeForRank()" style="width:100%; padding:8px; border:1px solid #ddd; border-radius:6px; margin-bottom:8px;">
+                            <option value="">从简历库选择（或下方粘贴）...</option>
+                        </select>
+                        <textarea id="rank-resume" placeholder="粘贴简历，职位将按匹配度降序排列..." style="min-height:80px"></textarea>
+                        <div style="margin-top:10px; display:flex; gap:8px">
+                            <button class="btn btn-sm" onclick="rankJobs()">🎯 按匹配度排序</button>
+                            <button class="btn btn-sm btn-ghost" onclick="clearRank()">清除排序</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="market-list" id="market-list"></div>
+            </div>
+
+            <!-- 岗位智能推荐 -->
+            <div class="panel-item" id="panel-recommend">
+                <h2>🎯 岗位智能推荐</h2>
+                <p class="desc">输入一份简历，自动匹配岗位库内所有岗位，按匹配度排序推荐最合适的岗位。</p>
+                <label>简历文本：</label>
+                <div class="resume-pick">
+                    <select id="rec-resume-select" onchange="pickResume('rec-resume-select','rec-resume')">
+                        <option value="">📂 从简历库选择（或直接粘贴）...</option>
+                    </select>
+                </div>
+                <textarea id="rec-resume" placeholder="请粘贴简历，系统会自动匹配岗位库..."></textarea>
+                <div class="row">
+                    <label>推荐数量：<input type="number" id="rec-topk" value="13" min="1" max="50"></label>
+                </div>
+                <button class="btn" id="rec-btn" onclick="runRecommend()">🎯 开始推荐</button>
+                <div class="result" id="rec-result"></div>
+            </div>
+
+            <!-- 人才搜索 -->
+            <div class="panel-item" id="panel-talent">
+                <h2>👥 人才搜索</h2>
+                <p class="desc">HR 视角：输入岗位 JD，反向从简历库检索最匹配的人才，按匹配度排序。</p>
+                <label>岗位描述（JD）：</label>
+                <div class="resume-pick">
+                    <select id="talent-job-select" onchange="pickJob('talent-job-select','talent-jd')">
+                        <option value="">📂 从岗位库选择（或直接粘贴）...</option>
+                    </select>
+                </div>
+                <textarea id="talent-jd" placeholder="请粘贴岗位 JD，系统会从简历库找出最匹配的人才..."></textarea>
+                <div class="row">
+                    <label>返回数量：<input type="number" id="talent-topk" value="10" min="1" max="50"></label>
+                </div>
+                <button class="btn" id="talent-btn" onclick="runTalentSearch()">👥 搜索人才</button>
+                <div class="result" id="talent-result"></div>
+            </div>
+
+            <!-- 简历诊断报告 -->
+            <div class="panel-item" id="panel-report">
+                <h2>📋 简历诊断报告</h2>
+                <p class="desc">一键生成简历诊断报告：实体画像 + 技能关键词 + 方向分类 + 信息完整度 + 匹配分析与优化建议。</p>
+                <label>简历文本：</label>
+                <div class="resume-pick">
+                    <select id="report-resume-select" onchange="pickResume('report-resume-select','report-resume')">
+                        <option value="">📂 从简历库选择（或直接粘贴）...</option>
+                    </select>
+                </div>
+                <textarea id="report-resume" placeholder="请粘贴简历..."></textarea>
+                <label>目标岗位描述（可选，填写后生成匹配与建议）：</label>
+                <div class="resume-pick">
+                    <select id="report-job-select" onchange="pickJob('report-job-select','report-job')">
+                        <option value="">📂 从岗位库选择（或直接粘贴）...</option>
+                    </select>
+                </div>
+                <textarea id="report-job" placeholder="可留空；填写后报告会包含与岗位的匹配分析和优化建议..."></textarea>
+                <button class="btn" id="report-btn" onclick="runReport()">📋 生成诊断报告</button>
+                <div class="result" id="report-result"></div>
+            </div>
+
+            <!-- 求职助手 -->
+            <div class="panel-item" id="panel-chat">
+                <h2>💬 求职助手</h2>
+                <p class="desc">基于岗位库的检索增强问答（RAG）。问问它有哪些岗位、薪资多少、需要什么技能吧。</p>
+                <div class="chat-box" id="chat-box"></div>
+                <div class="chat-input-row">
+                    <input type="text" id="chat-input" placeholder="输入你的问题，如「有哪些算法岗位」..." onkeydown="if(event.key==='Enter')sendChat()">
+                    <button class="btn" onclick="sendChat()">发送</button>
+                </div>
+            </div>
+
+            <!-- 面试题生成 -->
+            <div class="panel-item" id="panel-interview">
+                <h2>📝 面试题生成</h2>
+                <p class="desc">输入岗位 JD，自动识别所需技能，按技能类别生成针对性面试题（技术 + 项目 + 行为）。</p>
+                <label>岗位描述（JD）：</label>
+                <div class="resume-pick">
+                    <select id="iv-job-select" onchange="pickJob('iv-job-select','iv-job')">
+                        <option value="">📂 从岗位库选择（或直接粘贴）...</option>
+                    </select>
+                </div>
+                <textarea id="iv-job" placeholder="请粘贴岗位 JD..."></textarea>
+                <div class="row">
+                    <label>题目数量：<input type="number" id="iv-count" value="8" min="4" max="20"></label>
+                </div>
+                <button class="btn" onclick="runInterview()">📝 生成面试题</button>
+                <div class="result" id="iv-result"></div>
+            </div>
+
+            <!-- 简历库 -->
+            <div class="panel-item" id="panel-resumes">
+                <h2>📁 简历库</h2>
+                <p class="desc">上传或粘贴简历，管理你的简历库（支持 txt / md / docx / pdf）。</p>
+                <div class="row upload-row">
+                    <input type="file" id="resume-file" accept=".txt,.md,.text,.docx,.pdf">
+                    <button class="btn" onclick="uploadResume()">上传简历文件</button>
+                </div>
+                <textarea id="resume-text" placeholder="或直接粘贴简历文本后点「添加为简历」..."></textarea>
+                <button class="btn btn-ghost" onclick="createResume()">➕ 添加为简历</button>
+                <div class="result" id="resumes-list"></div>
+            </div>
+
+            <!-- 岗位库 -->
+            <div class="panel-item" id="panel-jobs">
+                <h2>💼 岗位库</h2>
+                <p class="desc">上传或添加岗位描述（JD），岗位推荐功能将基于这些岗位进行匹配。</p>
+                <div class="row upload-row">
+                    <input type="file" id="job-file" accept=".txt,.md,.text,.docx,.pdf">
+                    <button class="btn" onclick="uploadJob()">上传岗位文件</button>
+                </div>
+                <label>岗位名称：</label>
+                <input type="text" id="job-title" placeholder="如：算法工程师">
+                <label>公司名称：</label>
+                <input type="text" id="job-company" placeholder="如：某某科技有限公司">
+                <label>薪资范围（K/月）：</label>
+                <div style="display:flex; gap:8px; align-items:center; margin-top:6px">
+                    <input type="number" id="job-salary-min" placeholder="最低" min="0" style="width:90px; padding:8px 10px; border:1px solid #ddd; border-radius:6px;">
+                    <span style="color:#999">-</span>
+                    <input type="number" id="job-salary-max" placeholder="最高" min="0" style="width:90px; padding:8px 10px; border:1px solid #ddd; border-radius:6px;">
+                </div>
+                <label>职位属性：</label>
+                <div class="market-filter" style="margin:6px 0 0; padding:8px">
+                    <select id="job-city"><option value="">城市不限</option><option>北京</option><option>上海</option><option>深圳</option><option>广州</option><option>杭州</option></select>
+                    <select id="job-experience"><option value="">经验不限</option><option>应届</option><option>1-3年</option><option>3-5年</option><option>5-10年</option></select>
+                    <select id="job-education"><option value="">学历不限</option><option>大专</option><option>本科</option><option>硕士</option><option>博士</option></select>
+                    <select id="job-industry"><option value="">行业不限</option><option>互联网</option><option>人工智能</option><option>金融</option><option>云计算</option><option>信息安全</option><option>移动互联网</option><option>游戏</option><option>电子商务</option><option>文化传媒</option></select>
+                </div>
+                <label>福利标签（逗号分隔）：</label>
+                <input type="text" id="job-benefits" placeholder="如：五险一金,双休,年终奖">
+                <label>岗位描述（JD）：</label>
+                <textarea id="job-text" placeholder="请粘贴岗位描述..."></textarea>
+                <button class="btn btn-ghost" onclick="createJob()">➕ 添加岗位</button>
+                <div class="result" id="jobs-list"></div>
+            </div>
+
+            <!-- 匹配历史 -->
+            <div class="panel-item" id="panel-history">
+                <h2>🕐 匹配历史</h2>
+                <p class="desc">查看历史岗位推荐记录。</p>
+                <button class="btn" onclick="loadHistory()">🔄 刷新历史</button>
+                <div class="result" id="history-list"></div>
+            </div>
+
+            <!-- 功能1：实体抽取 -->
+            <div class="panel-item" id="panel-ner">
+                <h2>简历实体抽取（NER）</h2>
+                <p class="desc">输入简历原文，抽取姓名、学历、职位、工作年限、联系方式等结构化字段。</p>
+                <div class="resume-pick">
+                    <select id="ner-resume-select" onchange="pickResume('ner-resume-select','ner-input')">
+                        <option value="">📂 从简历库选择（或直接粘贴）...</option>
+                    </select>
+                </div>
+                <textarea id="ner-input" placeholder="请粘贴简历原文..."></textarea>
+                <button class="btn" onclick="runNer()">抽取实体</button>
+                <div class="result" id="ner-result"></div>
+            </div>
+
+            <!-- 功能2：关键词提取 -->
+            <div class="panel-item" id="panel-keyword">
+                <h2>技能关键词提取</h2>
+                <p class="desc">输入简历或岗位描述文本，提取核心技能关键词及权重。</p>
+                <div class="resume-pick">
+                    <select id="kw-resume-select" onchange="pickResume('kw-resume-select','kw-input')">
+                        <option value="">📂 从简历库选择...</option>
+                    </select>
+                </div>
+                <div class="resume-pick">
+                    <select id="kw-job-select" onchange="pickJob('kw-job-select','kw-input')">
+                        <option value="">📂 从岗位库选择...</option>
+                    </select>
+                </div>
+                <textarea id="kw-input" placeholder="请输入文本..."></textarea>
+                <div class="row">
+                    <label>关键词数量：<input type="number" id="kw-topk" value="10" min="1" max="50"></label>
+                </div>
+                <button class="btn" onclick="runKeyword()">提取关键词</button>
+                <div class="result" id="kw-result"></div>
+            </div>
+
+            <!-- 功能3：语义匹配 -->
+            <div class="panel-item" id="panel-match">
+                <h2>简历—岗位语义匹配</h2>
+                <p class="desc">输入简历和岗位描述（JD），计算综合匹配分、技能覆盖情况。</p>
+                <label>简历文本：</label>
+                <div class="resume-pick">
+                    <select id="match-resume-select" onchange="pickResume('match-resume-select','match-resume')">
+                        <option value="">📂 从简历库选择（或直接粘贴）...</option>
+                    </select>
+                </div>
+                <textarea id="match-resume" placeholder="请粘贴简历..."></textarea>
+                <label>岗位描述：</label>
+                <div class="resume-pick">
+                    <select id="match-job-select" onchange="pickJob('match-job-select','match-job')">
+                        <option value="">📂 从岗位库选择（或直接粘贴）...</option>
+                    </select>
+                </div>
+                <textarea id="match-job" placeholder="请粘贴岗位 JD..."></textarea>
+                <button class="btn" onclick="runMatch()">计算匹配度</button>
+                <div class="result" id="match-result"></div>
+            </div>
+
+            <!-- 功能4：优化建议 -->
+            <div class="panel-item" id="panel-advice">
+                <h2>简历优化建议生成</h2>
+                <p class="desc">基于简历与岗位的匹配结果，生成针对性的简历优化建议。</p>
+                <label>简历文本：</label>
+                <div class="resume-pick">
+                    <select id="advice-resume-select" onchange="pickResume('advice-resume-select','advice-resume')">
+                        <option value="">📂 从简历库选择（或直接粘贴）...</option>
+                    </select>
+                </div>
+                <textarea id="advice-resume" placeholder="请粘贴简历..."></textarea>
+                <label>岗位描述：</label>
+                <div class="resume-pick">
+                    <select id="advice-job-select" onchange="pickJob('advice-job-select','advice-job')">
+                        <option value="">📂 从岗位库选择（或直接粘贴）...</option>
+                    </select>
+                </div>
+                <textarea id="advice-job" placeholder="请粘贴岗位 JD..."></textarea>
+                <button class="btn" onclick="runAdvice()">生成优化建议</button>
+                <div class="result" id="advice-result"></div>
+            </div>
+
+            <!-- 功能5：简历方向分类 -->
+            <div class="panel-item" id="panel-classify">
+                <h2>🧭 简历方向分类（机器学习）</h2>
+                <p class="desc">基于 sklearn 逻辑回归分类器（jieba 分词 + TF-IDF 特征），自动识别简历所属岗位方向。</p>
+                <div class="resume-pick">
+                    <select id="cls-resume-select" onchange="pickResume('cls-resume-select','cls-input')">
+                        <option value="">📂 从简历库选择（或直接粘贴）...</option>
+                    </select>
+                </div>
+                <textarea id="cls-input" placeholder="请粘贴简历，系统会识别它属于哪个方向..."></textarea>
+                <button class="btn" onclick="runClassify()">🧭 识别方向</button>
+                <div class="result" id="cls-result"></div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>小组项目 · 简历解析与岗位匹配助手 · 2026</p>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+    // ===== 视觉增强：全局概览 + 面板动态页眉 =====
+    (function () {
+        const TITLES = {
+            pipeline: ["一键全流程", "从简历到匹配建议，四步一次完成", "NER · TF-IDF · Embedding"],
+            recommend: ["岗位智能推荐", "按匹配度为简历找到最合适的岗位", "语义检索 · 两阶段召回"],
+            talent: ["人才搜索", "从岗位出发，反向检索匹配人才", "反向匹配 · 排序"],
+            report: ["简历诊断报告", "多维分析，生成结构化诊断建议", "五功能聚合"],
+            chat: ["求职助手", "基于岗位库的检索增强问答", "RAG · 向量检索"],
+            interview: ["面试题生成", "按技能类别定制技术 / 项目 / 行为题", "技能识别 · 生成"],
+            dashboard: ["数据看板", "平台运营数据一览", "实时统计"],
+            market: ["职位广场", "搜索、筛选并收藏心仪职位", "多维筛选"],
+            resumes: ["简历库", "集中管理你的简历档案", "txt / md / docx / pdf"],
+            jobs: ["岗位库", "维护用于匹配的岗位描述", "JD 管理"],
+            history: ["匹配历史", "回顾每一次匹配结果", "记录追溯"],
+            ner: ["简历实体抽取", "结构化提取简历中的关键字段", "规则 + 词典 + 最长匹配"],
+            keyword: ["技能关键词提取", "TF-IDF + TextRank 挖掘核心技能", "词典加权"],
+            match: ["简历—岗位语义匹配", "向量语义 + 技能对齐的综合评分", "三层打分"],
+            advice: ["简历优化建议", "针对岗位给出可落地的改进建议", "模板 + LLM"],
+            classify: ["简历方向分类", "机器学习识别简历所属岗位方向", "逻辑回归 · 91.67%"]
+        };
+
+        // 面板页眉（插入到每个 panel-item 顶部）
+        document.querySelectorAll(".panel-item").forEach((panel) => {
+            const name = panel.id.replace("panel-", "");
+            const meta = TITLES[name];
+            if (!meta) return;
+            const h2 = panel.querySelector("h2");
+            if (!h2 || panel.querySelector(".panel-head")) return;
+            const head = document.createElement("div");
+            head.className = "panel-head";
+            head.innerHTML =
+                '<div class="panel-head-main"><div class="panel-head-title">' + meta[0] +
+                '</div><div class="panel-head-sub">' + meta[1] + '</div>' +
+                '<div class="panel-head-tags"><span class="pht-dot"></span>' + meta[2] + '</div></div>' +
+                '<div class="panel-head-badge">' + name.toUpperCase() + '</div>';
+            panel.insertBefore(head, h2);
+            h2.style.display = "none";
+            const desc = panel.querySelector(":scope > .desc");
+            if (desc) desc.style.display = "none";
+        });
+
+        // 侧栏分组计数徽章
+        const badge = (label, text) => {
+            const el = [...document.querySelectorAll(".tab-group-label")].find((n) => n.textContent.includes(label));
+            if (!el) return;
+            const b = document.createElement("span");
+            b.className = "group-badge";
+            b.textContent = text;
+            el.appendChild(b);
+        };
+        badge("智能服务", "AI");
+        badge("核心 NLP", "5");
+
+        // 全局概览数据 + 工作台首页数据
+        async function fillOverview() {
+            try {
+                const r = await fetch(API_BASE + "/stats");
+                const s = await r.json();
+                const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+                set("ov-jobs", s.job_count);
+                set("ov-resumes", s.resume_count);
+                set("ov-matches", s.match_count);
+                set("ov-favs", s.favorite_count);
+                set("ov-salary", s.avg_salary);
+                set("ht-jobs", s.job_count);
+                set("ht-resumes", s.resume_count);
+                set("ht-matches", s.match_count);
+            } catch (e) { /* 概览为增强信息，失败不影响功能 */ }
+        }
+        fillOverview();
+
+        // 工作台首页：最近匹配动态
+        async function fillActivity() {
+            const box = document.getElementById("home-activity");
+            if (!box) return;
+            try {
+                const r = await fetch(API_BASE + "/history");
+                const list = await r.json();
+                if (!Array.isArray(list) || !list.length) {
+                    box.innerHTML = '<div class="activity-empty">暂无匹配记录，去「一键全流程」试试吧</div>';
+                    return;
+                }
+                box.innerHTML = list.slice(0, 5).map((it, i) => {
+                    const score = Number(it.score || 0);
+                    const cls = score >= 80 ? "hi" : (score >= 60 ? "mid" : "low");
+                    const who = (it.resume_title || "未知简历").replace(/[，,].*$/, "");
+                    return '<div class="activity-row">' +
+                        '<div class="activity-rank r' + (i + 1) + '">' + (i + 1) + '</div>' +
+                        '<div class="activity-main"><div class="activity-title">' + esc(who) + ' <span class="activity-arrow">→</span> ' + esc(it.job_title || "岗位") + '</div>' +
+                        '<div class="activity-time">' + esc((it.created_at || "").slice(5, 16)) + '</div></div>' +
+                        '<div class="activity-score ' + cls + '">' + score.toFixed(1) + '</div></div>';
+                }).join("");
+            } catch (e) {
+                box.innerHTML = '<div class="activity-empty">动态加载失败</div>';
+            }
+        }
+        function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c])); }
+        fillActivity();
+
+        // 工作台首页：面板标题映射补充
+        TITLES.home = ["工作台", "从这里开始你的智能招聘之旅", "Overview · Live"];
+    })();
+
+    // 供首页按钮调用：切换到指定功能页
+    function goTab(name) {
+        const tab = document.querySelector('[data-tab="' + name + '"]');
+        if (tab) tab.click();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+张三，男，1995年生，本科毕业于某大学计算机科学与技术专业，硕士学历，3年互联网开发经验。
+联系方式：13812345678，邮箱：zhangsan@example.com
+工作经历：
+- 某科技公司，Java 后端工程师，负责微服务架构设计与开发，使用 Spring、MySQL、Redis、Docker。
+- 某互联网公司，算法工程师，负责机器学习、自然语言处理相关项目，使用 Python、TensorFlow。
+技能：Java、Python、机器学习、自然语言处理、Spring、MySQL、Redis、Docker

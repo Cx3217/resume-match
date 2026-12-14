@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 880" width="1200" height="880">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#64748B"/>
+    </marker>
+    <style>
+      .layer-title { font-family: "Microsoft YaHei","PingFang SC",sans-serif; font-weight: 700; font-size: 17px; }
+      .card-title { font-family: "Microsoft YaHei","PingFang SC",sans-serif; font-weight: 600; font-size: 14px; fill: #1E293B; }
+      .card-sub { font-family: "Microsoft YaHei","PingFang SC",sans-serif; font-size: 11.5px; fill: #64748B; }
+      .block-title { font-family: "Microsoft YaHei","PingFang SC",sans-serif; font-weight: 700; font-size: 22px; fill: #1E293B; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="880" fill="#FFFFFF"/>
+  <text x="600" y="38" text-anchor="middle" class="block-title">系统总体设计图（四层架构）</text>
+
+  <!-- Layer 1: 前端层 -->
+  <rect x="60" y="60" width="1080" height="120" rx="14" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1.5"/>
+  <text x="80" y="92" class="layer-title" fill="#3730A3">① 前端层 · 单页应用（HTML/CSS/JS）</text>
+  <g>
+    <rect x="80" y="108" width="230" height="56" rx="9" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="195" y="132" text-anchor="middle" class="card-title">输入与下拉选取</text>
+    <text x="195" y="151" text-anchor="middle" class="card-sub">简历库 / 岗位库 下拉</text>
+    <rect x="345" y="108" width="230" height="56" rx="9" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="460" y="132" text-anchor="middle" class="card-title">结果展示</text>
+    <text x="460" y="151" text-anchor="middle" class="card-sub">卡片 / 流水线 / 报告</text>
+    <rect x="610" y="108" width="230" height="56" rx="9" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="725" y="132" text-anchor="middle" class="card-title">可视化图表</text>
+    <text x="725" y="151" text-anchor="middle" class="card-sub">仪表盘 / 雷达图 / 条形图</text>
+    <rect x="875" y="108" width="230" height="56" rx="9" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="990" y="132" text-anchor="middle" class="card-title">分组导航</text>
+    <text x="990" y="151" text-anchor="middle" class="card-sub">智能服务 / 产品 / 核心NLP</text>
+  </g>
+
+  <line x1="600" y1="180" x2="600" y2="236" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Layer 2: 后端接口层 -->
+  <rect x="60" y="240" width="1080" height="140" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+  <text x="80" y="272" class="layer-title" fill="#065F46">② 后端接口层 · FastAPI（16 个业务接口）</text>
+  <g>
+    <rect x="80" y="290" width="230" height="72" rx="9" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="195" y="316" text-anchor="middle" class="card-title">核心 NLP 接口</text>
+    <text x="195" y="336" text-anchor="middle" class="card-sub">/ner /keyword /match</text>
+    <text x="195" y="352" text-anchor="middle" class="card-sub">/advice /classify</text>
+    <rect x="345" y="290" width="230" height="72" rx="9" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="460" y="316" text-anchor="middle" class="card-title">智能服务接口</text>
+    <text x="460" y="336" text-anchor="middle" class="card-sub">/pipeline /recommend /talents</text>
+    <text x="460" y="352" text-anchor="middle" class="card-sub">/report /chat /interview</text>
+    <rect x="610" y="290" width="230" height="72" rx="9" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="725" y="316" text-anchor="middle" class="card-title">产品功能接口</text>
+    <text x="725" y="336" text-anchor="middle" class="card-sub">/jobs /resumes /history</text>
+    <text x="725" y="352" text-anchor="middle" class="card-sub">/favorites /stats</text>
+    <rect x="875" y="290" width="230" height="72" rx="9" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="990" y="316" text-anchor="middle" class="card-title">文件上传解析</text>
+    <text x="990" y="336" text-anchor="middle" class="card-sub">txt / md / docx / pdf</text>
+    <text x="990" y="352" text-anchor="middle" class="card-sub">PyMuPDF · python-docx</text>
+  </g>
+
+  <line x1="600" y1="380" x2="600" y2="436" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Layer 3: NLP 算法层 -->
+  <rect x="60" y="440" width="1080" height="160" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.5"/>
+  <text x="80" y="472" class="layer-title" fill="#9A3412">③ NLP 算法层（jieba · sentence-transformers · scikit-learn）</text>
+  <g>
+    <rect x="80" y="490" width="160" height="92" rx="9" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="160" y="516" text-anchor="middle" class="card-title">实体抽取</text>
+    <text x="160" y="537" text-anchor="middle" class="card-sub">规则 + 词典</text>
+    <text x="160" y="554" text-anchor="middle" class="card-sub">最长匹配</text>
+    <rect x="256" y="490" width="160" height="92" rx="9" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="336" y="516" text-anchor="middle" class="card-title">关键词提取</text>
+    <text x="336" y="537" text-anchor="middle" class="card-sub">TF-IDF + TextRank</text>
+    <text x="336" y="554" text-anchor="middle" class="card-sub">技能词典加权</text>
+    <rect x="432" y="490" width="160" height="92" rx="9" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="512" y="516" text-anchor="middle" class="card-title">语义匹配</text>
+    <text x="512" y="537" text-anchor="middle" class="card-sub">向量 + 余弦</text>
+    <text x="512" y="554" text-anchor="middle" class="card-sub">三层打分</text>
+    <rect x="608" y="490" width="160" height="92" rx="9" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="688" y="516" text-anchor="middle" class="card-title">建议生成</text>
+    <text x="688" y="537" text-anchor="middle" class="card-sub">模板 / LLM</text>
+    <text x="688" y="554" text-anchor="middle" class="card-sub">复用匹配结果</text>
+    <rect x="784" y="490" width="160" height="92" rx="9" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="864" y="516" text-anchor="middle" class="card-title">方向分类</text>
+    <text x="864" y="537" text-anchor="middle" class="card-sub">TF-IDF + 逻辑回归</text>
+    <text x="864" y="554" text-anchor="middle" class="card-sub">sklearn 训练</text>
+    <rect x="960" y="490" width="160" height="92" rx="9" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="1040" y="516" text-anchor="middle" class="card-title">基础服务</text>
+    <text x="1040" y="537" text-anchor="middle" class="card-sub">向量库封装</text>
+    <text x="1040" y="554" text-anchor="middle" class="card-sub">文件解析</text>
+  </g>
+
+  <line x1="600" y1="600" x2="600" y2="656" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Layer 4: 数据存储层 -->
+  <rect x="60" y="660" width="1080" height="150" rx="14" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.5"/>
+  <text x="80" y="692" class="layer-title" fill="#075985">④ 数据存储层</text>
+  <g>
+    <rect x="80" y="710" width="330" height="80" rx="9" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="245" y="736" text-anchor="middle" class="card-title">SQLite（关系型数据库，5 张表）</text>
+    <text x="245" y="757" text-anchor="middle" class="card-sub">resumes · jobs · match_records</text>
+    <text x="245" y="774" text-anchor="middle" class="card-sub">advice_records · favorites</text>
+    <rect x="435" y="710" width="330" height="80" rx="9" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="600" y="736" text-anchor="middle" class="card-title">Chroma（向量库，2 个集合）</text>
+    <text x="600" y="757" text-anchor="middle" class="card-sub">resumes 向量 · jobs 向量</text>
+    <text x="600" y="774" text-anchor="middle" class="card-sub">语义召回的索引基础</text>
+    <rect x="790" y="710" width="330" height="80" rx="9" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="955" y="736" text-anchor="middle" class="card-title">词典 / 模型文件</text>
+    <text x="955" y="757" text-anchor="middle" class="card-sub">skill_dict · skill_category</text>
+    <text x="955" y="774" text-anchor="middle" class="card-sub">stopwords · classifier/*.pkl</text>
+  </g>
+</svg>

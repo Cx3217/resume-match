@@ -1,0 +1,73 @@
+[
+  {"text": "精通 Python、PyTorch、TensorFlow，负责 NLP 算法研发，熟悉 BERT、Transformer 等深度学习模型", "label": "算法工程师"},
+  {"text": "负责自然语言处理算法开发，熟悉文本分类、命名实体识别、文本生成，掌握机器学习与深度学习", "label": "算法工程师"},
+  {"text": "算法工程师，研究机器学习算法与深度学习模型，熟练使用 Python、PyTorch，有 NLP 项目经验", "label": "算法工程师"},
+  {"text": "从事 CV 算法研发，熟悉卷积神经网络、目标检测、图像分类，掌握 Python、深度学习框架", "label": "算法工程师"},
+  {"text": "算法开发工程师，熟悉机器学习、深度学习、大语言模型 LLM，掌握 Python、Transformer 架构", "label": "算法工程师"},
+
+  {"text": "前端开发工程师，精通 Vue、React、JavaScript、TypeScript，熟悉 CSS、Webpack 构建工具", "label": "前端开发"},
+  {"text": "负责前端页面开发，掌握 HTML、CSS、JavaScript，熟练使用 Vue 框架与 Element UI 组件库", "label": "前端开发"},
+  {"text": "前端工程师，熟悉 React、Redux、Hooks，掌握响应式布局、前端性能优化、浏览器兼容", "label": "前端开发"},
+  {"text": "从事前端开发，精通 Vue3、TypeScript、Vite，熟悉小程序开发、移动端适配", "label": "前端开发"},
+  {"text": "前端开发，熟悉 JavaScript、ES6、Node.js、Webpack，有可视化大屏开发经验", "label": "前端开发"},
+
+  {"text": "后端开发工程师，精通 Java、Spring Boot、Spring Cloud，熟悉 MySQL、Redis、微服务架构", "label": "后端开发"},
+  {"text": "负责后端服务开发，掌握 Java、MyBatis、Spring，熟悉数据库设计与 SQL 优化", "label": "后端开发"},
+  {"text": "后端工程师，熟悉 Go、gRPC、消息队列 Kafka，掌握分布式系统、高并发架构设计", "label": "后端开发"},
+  {"text": "从事服务端开发，精通 Java、Spring Cloud、Dubbo，熟悉 Redis、RabbitMQ、Elasticsearch", "label": "后端开发"},
+  {"text": "后端开发，熟悉 Python、Django、FastAPI、MySQL、Redis，负责接口设计与服务部署", "label": "后端开发"},
+
+  {"text": "数据工程师，精通 SQL、Spark、Hive、Flink，负责数据仓库建设与 ETL 数据清洗", "label": "数据工程师"},
+  {"text": "负责大数据平台开发，熟悉 Hadoop、Spark、Hive、Kafka，掌握离线与实时数据处理", "label": "数据工程师"},
+  {"text": "数据开发工程师，熟悉 SQL、Python、数据仓库建模、ETL 流程，掌握 Flink 实时计算", "label": "数据工程师"},
+  {"text": "从事数据仓库开发，精通 SQL、Hive、Spark，熟悉数据分层建模、数据治理", "label": "数据工程师"},
+  {"text": "大数据工程师，熟悉 Hadoop 生态、Spark、Flink、HBase，负责数据采集与处理链路", "label": "数据工程师"},
+
+  {"text": "数据分析师，精通 SQL、Python、Excel，熟悉数据可视化、经营分析、业务报表", "label": "数据分析"},
+  {"text": "负责数据分析与洞察，掌握 SQL、Tableau、Python，熟悉 A/B 测试、用户行为分析", "label": "数据分析"},
+  {"text": "数据分析岗位，熟悉 SQL、Python 数据处理、数据可视化，掌握指标体系搭建", "label": "数据分析"},
+  {"text": "从事业务数据分析，精通 Excel、SQL、Tableau，负责周报月报与专题分析", "label": "数据分析"},
+  {"text": "数据分析师，熟悉 SQL、Python、FineBI，掌握数据清洗、可视化、报告撰写", "label": "数据分析"},
+
+  {"text": "测试开发工程师，精通 Python、Selenium、接口测试，负责自动化测试平台与 CI/CD 建设", "label": "测试开发"},
+  {"text": "负责软件测试，熟悉功能测试、接口测试、性能测试，掌握自动化测试框架 Pytest", "label": "测试开发"},
+  {"text": "测试工程师，熟悉测试用例设计、缺陷管理、自动化测试，掌握 Selenium、Postman", "label": "测试开发"},
+  {"text": "从事测试开发，精通 Python、自动化测试脚本，熟悉 Jenkins、持续集成 CI/CD", "label": "测试开发"},
+  {"text": "测试开发，熟悉接口自动化、UI 自动化、性能压测，掌握 Jmeter、Pytest 测试框架", "label": "测试开发"},
+
+  {"text": "运维工程师，精通 Linux、Docker、Kubernetes，负责服务器运维、监控告警、故障处理", "label": "运维工程师"},
+  {"text": "负责系统运维，熟悉 Linux、Shell、Nginx、MySQL 部署，掌握容器化与自动化运维", "label": "运维工程师"},
+  {"text": "运维开发工程师，熟悉 Linux、Python、Ansible，负责自动化部署与配置管理", "label": "运维工程师"},
+  {"text": "从事运维工作，精通 Kubernetes、Docker、云服务器，熟悉监控系统 Prometheus、Grafana", "label": "运维工程师"},
+  {"text": "运维工程师，熟悉 Linux 系统、Shell 脚本、网络配置、负载均衡，负责线上环境维护", "label": "运维工程师"},
+
+  {"text": "产品经理，负责产品规划与需求分析，熟悉 Axure、原型设计、用户调研、项目管理", "label": "产品经理"},
+  {"text": "从事产品策划，掌握需求分析、竞品分析、PRD 文档撰写，熟悉 Axure 原型设计", "label": "产品经理"},
+  {"text": "产品经理，负责 B 端产品设计，熟悉用户需求调研、产品路线图、数据分析驱动决策", "label": "产品经理"},
+  {"text": "负责产品运营与规划，熟悉项目管理、跨部门协作、需求优先级排序、产品迭代", "label": "产品经理"},
+  {"text": "产品经理，掌握产品设计方法论、用户访谈、竞品调研，熟悉 Jira、禅道项目管理工具", "label": "产品经理"},
+
+  {"text": "安全工程师，精通渗透测试、漏洞挖掘、Web 安全，熟悉 Python、网络协议、安全加固", "label": "安全工程师"},
+  {"text": "负责网络安全，熟悉渗透测试、漏洞扫描、应急响应，掌握 BurpSuite、Nmap 工具", "label": "安全工程师"},
+  {"text": "安全工程师，熟悉逆向工程、恶意代码分析、二进制安全，掌握 Python 脚本编写", "label": "安全工程师"},
+  {"text": "从事应用安全，熟悉 Web 漏洞、SQL 注入、XSS 攻击防御，掌握安全审计与代码审计", "label": "安全工程师"},
+  {"text": "安全研究员，精通漏洞挖掘、Fuzzing 测试、密码学，熟悉安全加固与合规", "label": "安全工程师"},
+
+  {"text": "Android 开发工程师，精通 Kotlin、Java、Android SDK，熟悉 Flutter、移动端架构设计", "label": "Android开发"},
+  {"text": "负责移动端 App 开发，掌握 Kotlin、Jetpack、Retrofit、协程，熟悉性能优化", "label": "Android开发"},
+  {"text": "Android 工程师，熟悉 Java、Kotlin、Flutter、混合开发，掌握 UI 开发与网络通信", "label": "Android开发"},
+  {"text": "从事 Android 应用开发，精通 Kotlin、Android Studio、Gradle，熟悉热修复与组件化", "label": "Android开发"},
+  {"text": "移动端开发，熟悉 Android、Flutter、Dart，掌握推送、支付、地图等 SDK 集成", "label": "Android开发"},
+
+  {"text": "推荐算法工程师，精通推荐系统、协同过滤、机器学习、深度学习，熟悉 Python、PyTorch", "label": "推荐算法"},
+  {"text": "负责推荐系统算法研发，熟悉召回、排序、重排，掌握深度学习排序模型", "label": "推荐算法"},
+  {"text": "推荐算法岗位，熟悉协同过滤、矩阵分解、DNN 排序模型，掌握 Python、TensorFlow", "label": "推荐算法"},
+  {"text": "从事信息流推荐，精通机器学习、深度学习、特征工程，熟悉用户画像与召回策略", "label": "推荐算法"},
+  {"text": "推荐算法工程师，熟悉 CTR 预估、Embedding、强化学习，掌握 Python、PyTorch", "label": "推荐算法"},
+
+  {"text": "云计算工程师，精通 AWS、Docker、Kubernetes、云原生，负责云平台架构设计与运维", "label": "云计算"},
+  {"text": "负责云平台建设，熟悉 AWS、阿里云、Docker、K8s，掌握 Terraform、IaC 基础设施即代码", "label": "云计算"},
+  {"text": "云计算工程师，熟悉云原生技术栈、容器编排、微服务治理，掌握 Kubernetes、ServiceMesh", "label": "云计算"},
+  {"text": "从事云架构设计，精通 AWS、Kubernetes、Helm、CI/CD 流水线，熟悉弹性伸缩与容灾", "label": "云计算"},
+  {"text": "云平台工程师，熟悉 OpenStack、Kubernetes、Docker，负责云资源管理与自动化运维", "label": "云计算"}
+]

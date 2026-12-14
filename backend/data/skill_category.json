@@ -1,0 +1,10 @@
+{
+  "编程语言": ["Python", "Java", "C++", "C语言", "C#", "Go", "Golang", "JavaScript", "TypeScript", "PHP", "Ruby", "Swift", "Kotlin", "Rust", "Scala", "Shell", "HTML", "CSS", "SQL"],
+  "机器学习": ["机器学习", "深度学习", "自然语言处理", "NLP", "命名实体识别", "NER", "文本分类", "文本生成", "情感分析", "机器翻译", "文本摘要", "知识图谱", "计算机视觉", "CV", "语音识别", "强化学习", "神经网络", "卷积神经网络", "循环神经网络", "Transformer", "BERT", "GPT", "大模型", "LLM", "大语言模型", "机器学习算法", "TensorFlow", "PyTorch", "Keras", "scikit-learn", "Pandas", "NumPy", "OpenCV", "HuggingFace", "LangChain", "推荐系统"],
+  "后端开发": ["Spring", "Spring Boot", "Spring Cloud", "MyBatis", "Django", "Flask", "FastAPI", "Node.js", "微服务", "分布式", "高并发", "消息队列", "Kafka", "RabbitMQ", "RPC", "gRPC"],
+  "前端开发": ["Vue", "Vue3", "React", "Angular", "小程序", "前端框架", "Webpack", "Vite"],
+  "数据库": ["MySQL", "Redis", "PostgreSQL", "MongoDB", "Elasticsearch", "ES", "Oracle", "SQL Server", "数据库", "向量数据库", "Chroma", "FAISS", "Milvus", "数据仓库", "图数据库"],
+  "运维容器": ["Docker", "Kubernetes", "K8s", "Linux", "Nginx", "CI/CD", "Jenkins", "DevOps", "云原生"],
+  "数据分析": ["数据分析", "数据挖掘", "数据可视化", "爬虫", "网络爬虫", "搜索"],
+  "通用基础": ["算法", "数据结构", "操作系统", "计算机网络", "设计模式", "架构设计", "系统设计", "性能优化", "单元测试", "代码审查", "Git"]
+}
